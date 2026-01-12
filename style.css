@@ -1,0 +1,569 @@
+:root {
+    --bg-color: #050510;
+    --spidey-red: #e62429;
+    --spidey-blue: #0b5fa5;
+    --spidey-dark-blue: #031b33;
+    --web-color: rgba(255, 255, 255, 0.1);
+    --text-color: #ffffff;
+    --glass-bg: rgba(11, 30, 60, 0.6);
+    --glass-border: rgba(230, 36, 41, 0.5);
+    --input-bg: rgba(0, 0, 0, 0.5);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Orbitron', sans-serif;
+    /* Keeping tech vibe, fitting for MCU Spidey */
+}
+
+body {
+    background-color: var(--bg-color);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+    color: var(--text-color);
+    position: relative;
+}
+
+/* Background Grid Effect - Modified for Image */
+body::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: url('bg.png') no-repeat center center/cover;
+    opacity: 0.6;
+    /* Dim it slightly so text is readable */
+    z-index: -2;
+}
+
+/* Overlay for readability */
+body::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.4);
+    /* Darken overlay */
+    z-index: -1;
+    pointer-events: none;
+}
+
+.clock-container {
+    padding: 40px 60px;
+    background: var(--glass-bg);
+    border: 2px solid var(--spidey-red);
+    border-radius: 20px;
+    backdrop-filter: blur(15px);
+    box-shadow:
+        0 0 30px rgba(230, 36, 41, 0.3),
+        inset 0 0 30px rgba(11, 95, 165, 0.2);
+    text-align: center;
+    position: relative;
+    user-select: none;
+    width: 90%;
+    max-width: 800px;
+    transition: height 0.3s ease;
+    /* Heroic slant */
+    /* transform: skewX(-2deg); */
+}
+
+/* Mode Switcher */
+.mode-switch {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    margin-bottom: 30px;
+    border-bottom: 2px solid var(--spidey-blue);
+    padding-bottom: 15px;
+}
+
+.mode-btn {
+    background: transparent;
+    border: none;
+    color: rgba(255, 255, 255, 0.7);
+    font-size: 1rem;
+    cursor: pointer;
+    text-transform: uppercase;
+    padding: 10px 20px;
+    transition: all 0.3s;
+    font-weight: bold;
+    letter-spacing: 1px;
+    border-radius: 5px;
+    position: relative;
+    overflow: hidden;
+}
+
+.mode-btn::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: var(--spidey-red);
+    transform: skewX(-20deg) translateX(-150%);
+    transition: 0.3s;
+    z-index: -1;
+    opacity: 0.2;
+}
+
+.mode-btn:hover {
+    color: #fff;
+}
+
+.mode-btn:hover::before {
+    transform: skewX(-20deg) translateX(0);
+}
+
+.mode-btn.active {
+    color: #fff;
+    background: var(--spidey-red);
+    box-shadow: 0 0 15px var(--spidey-red);
+    transform: skewX(-10deg);
+}
+
+.mode-section {
+    animation: fadeIn 0.5s ease;
+}
+
+/* CLOCK STYLES */
+.clock {
+    display: flex;
+    align-items: baseline;
+    justify-content: center;
+    font-weight: 900;
+    text-shadow:
+        2px 2px 0px var(--spidey-blue),
+        -1px -1px 0px var(--spidey-dark-blue);
+    line-height: 1;
+    margin-bottom: 15px;
+    font-style: italic;
+    /* Dynamic Feel */
+}
+
+.time-segment {
+    font-size: 5rem;
+    color: #fff;
+    min-width: 120px;
+    -webkit-text-stroke: 1px var(--spidey-dark-blue);
+}
+
+.separator {
+    font-size: 4rem;
+    margin: 0 5px;
+    color: var(--spidey-red);
+    text-shadow: 0 0 10px var(--spidey-red);
+    animation: blink 1s infinite;
+}
+
+.seconds {
+    font-size: 2.5rem;
+    color: var(--spidey-red);
+    text-shadow: 0 0 10px var(--spidey-red);
+    margin-left: 10px;
+    min-width: 70px;
+}
+
+.ampm {
+    font-size: 1.5rem;
+    margin-left: 15px;
+    color: var(--spidey-blue);
+    text-shadow: 0 0 5px var(--spidey-blue);
+    font-style: normal;
+}
+
+.date {
+    margin-bottom: 30px;
+    font-size: 1.1rem;
+    letter-spacing: 2px;
+    color: #fff;
+    background: linear-gradient(90deg, transparent, var(--spidey-blue), transparent);
+    padding: 5px 0;
+    text-transform: uppercase;
+}
+
+/* Alarm Section */
+.alarm-section {
+    margin-top: 20px;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+    padding-top: 20px;
+}
+
+.alarm-inputs {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 15px;
+    flex-wrap: wrap;
+}
+
+.neon-input {
+    background: var(--input-bg);
+    border: 2px solid var(--spidey-blue);
+    color: #fff;
+    padding: 8px;
+    font-size: 1rem;
+    width: 65px;
+    text-align: center;
+    border-radius: 5px;
+    outline: none;
+    transition: 0.3s;
+    font-weight: bold;
+}
+
+.neon-input:focus {
+    border-color: var(--spidey-red);
+    box-shadow: 0 0 10px var(--spidey-red);
+}
+
+select.neon-input {
+    width: auto;
+    cursor: pointer;
+}
+
+.colon {
+    font-size: 1.5rem;
+    color: var(--spidey-red);
+    font-weight: bold;
+}
+
+/* Buttons */
+.btn-neon {
+    background: var(--spidey-blue);
+    border: none;
+    color: #fff;
+    padding: 10px 25px;
+    font-size: 0.9rem;
+    font-weight: bold;
+    cursor: pointer;
+    text-transform: uppercase;
+    transition: 0.3s;
+    border-radius: 5px;
+    letter-spacing: 1px;
+    position: relative;
+    clip-path: polygon(10% 0, 100% 0, 100% 80%, 90% 100%, 0 100%, 0 20%);
+    /* Tech/Web shape */
+}
+
+.btn-neon:hover {
+    background: var(--spidey-red);
+    box-shadow: 0 0 20px var(--spidey-red);
+    transform: translateY(-2px);
+}
+
+.btn-small {
+    padding: 8px 15px;
+    font-size: 0.8rem;
+}
+
+.btn-delete {
+    background: var(--spidey-red);
+    border: none;
+    color: #fff;
+    width: 25px;
+    height: 25px;
+    border-radius: 50%;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: 0.2s;
+    margin-left: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.btn-delete:hover {
+    background: #ff0000;
+    transform: scale(1.1);
+}
+
+/* Alarm List */
+.alarms-list {
+    list-style: none;
+    max-height: 100px;
+    overflow-y: auto;
+    padding: 0;
+    margin: 0 auto;
+    width: fit-content;
+}
+
+.alarms-list::-webkit-scrollbar {
+    width: 4px;
+}
+
+.alarms-list::-webkit-scrollbar-thumb {
+    background: var(--spidey-red);
+    border-radius: 2px;
+}
+
+.alarm-item {
+    background: rgba(11, 30, 60, 0.8);
+    margin: 5px 0;
+    padding: 5px 20px;
+    border-radius: 5px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-left: 4px solid var(--spidey-red);
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.5);
+}
+
+/* Alarm Popup */
+.alarm-popup {
+    position: absolute;
+    top: 0;
+    left: 50%;
+    transform: translateX(-50%) translateY(-50px);
+    background: var(--spidey-red);
+    border: 2px solid white;
+    color: white;
+    padding: 12px 30px;
+    border-radius: 5px;
+    font-weight: 900;
+    opacity: 0;
+    transition: 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    /* Bouncy pop */
+    pointer-events: none;
+    white-space: nowrap;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.5);
+    z-index: 10;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.alarm-popup.show {
+    opacity: 1;
+    transform: translateX(-50%) translateY(20px);
+}
+
+.alarm-ringing {
+    animation: spideySense 0.5s infinite alternate;
+    border-color: #fff !important;
+}
+
+@keyframes spideySense {
+    from {
+        box-shadow: 0 0 20px var(--spidey-red);
+        border-color: var(--spidey-red);
+    }
+
+    to {
+        box-shadow: 0 0 60px var(--spidey-blue);
+        border-color: var(--spidey-blue);
+    }
+}
+
+/* STOPWATCH STYLES */
+.stopwatch-display {
+    font-size: 4.5rem;
+    font-weight: 900;
+    text-shadow: 3px 3px 0 var(--spidey-blue);
+    color: #fff;
+    margin: 30px 0;
+    font-style: italic;
+}
+
+.ms {
+    font-size: 2.5rem;
+    color: var(--spidey-red);
+}
+
+.stopwatch-controls {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    margin-bottom: 25px;
+}
+
+.stopwatch-controls button:disabled {
+    background: #333;
+    opacity: 0.6;
+    pointer-events: none;
+    color: #888;
+}
+
+.laps-container {
+    max-height: 150px;
+    overflow-y: auto;
+    border-top: 2px solid var(--spidey-blue);
+    padding-top: 10px;
+    width: 80%;
+    margin: 0 auto;
+}
+
+.laps-container::-webkit-scrollbar {
+    width: 4px;
+}
+
+.laps-container::-webkit-scrollbar-thumb {
+    background: var(--spidey-blue);
+}
+
+.lap-item {
+    font-size: 1rem;
+    padding: 8px 15px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+    display: flex;
+    justify-content: space-between;
+    color: #fff;
+}
+
+.lap-number {
+    color: var(--spidey-red);
+    font-weight: bold;
+}
+
+/* WORLD CLOCK STYLES */
+.world-clock-controls {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    margin-bottom: 25px;
+    flex-wrap: wrap;
+}
+
+.world-clocks-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 15px;
+    max-height: 350px;
+    overflow-y: auto;
+    padding: 10px;
+}
+
+.world-clocks-container::-webkit-scrollbar {
+    width: 4px;
+}
+
+.world-clock-card {
+    background: linear-gradient(135deg, rgba(11, 30, 60, 0.9), rgba(0, 0, 0, 0.8));
+    border: 1px solid var(--spidey-blue);
+    border-radius: 10px;
+    padding: 15px;
+    text-align: center;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.5);
+    position: relative;
+    animation: fadeIn 0.3s ease;
+    transition: transform 0.2s;
+}
+
+.world-clock-card:hover {
+    transform: translateY(-5px);
+    border-color: var(--spidey-red);
+    box-shadow: 0 0 15px var(--spidey-red);
+}
+
+.wc-city {
+    color: var(--spidey-red);
+    font-size: 1rem;
+    margin-bottom: 8px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    font-weight: bold;
+}
+
+.wc-time {
+    color: #fff;
+    font-size: 1.5rem;
+    font-weight: bold;
+    text-shadow: 2px 2px 0 #000;
+}
+
+.wc-date {
+    color: #aaa;
+    font-size: 0.75rem;
+    margin-top: 5px;
+}
+
+.wc-delete {
+    position: absolute;
+    top: -5px;
+    right: -5px;
+    background: var(--spidey-red);
+    color: white;
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    font-size: 1rem;
+    cursor: pointer;
+    line-height: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.3);
+}
+
+.wc-delete:hover {
+    background: #ff0000;
+    transform: scale(1.1);
+}
+
+/* Blink Animation */
+@keyframes blink {
+
+    0%,
+    100% {
+        opacity: 1;
+    }
+
+    50% {
+        opacity: 0.3;
+    }
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .clock-container {
+        padding: 20px;
+        width: 95%;
+    }
+
+    .time-segment {
+        font-size: 3.5rem;
+        min-width: 70px;
+    }
+
+    .separator {
+        font-size: 2.5rem;
+    }
+
+    .seconds {
+        font-size: 2rem;
+        min-width: 50px;
+    }
+
+    .stopwatch-display {
+        font-size: 3rem;
+    }
+
+    .ms {
+        font-size: 1.8rem;
+    }
+
+    .mode-btn {
+        padding: 8px 12px;
+        font-size: 0.8rem;
+    }
+}

@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Neon Digital Clock</title>
+    <meta name="description" content="A futuristic neon digital clock with date display.">
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;700;900&display=swap" rel="stylesheet">
+</head>
+
+<body>
+    <div class="clock-container">
+
+        <div class="mode-switch">
+            <button id="mode-clock" class="mode-btn active">Clock</button>
+            <button id="mode-stopwatch" class="mode-btn">Stopwatch</button>
+            <button id="mode-world" class="mode-btn">World Clock</button>
+        </div>
+
+        <!-- CLOCK SECTION -->
+        <div id="section-clock" class="mode-section active">
+            <div class="clock">
+                <div class="time-segment" id="hours">00</div>
+                <div class="separator">:</div>
+                <div class="time-segment" id="minutes">00</div>
+                <div class="separator">:</div>
+                <div class="time-segment seconds" id="seconds">00</div>
+                <div class="ampm" id="ampm">AM</div>
+            </div>
+            <div class="date" id="date">Loading Date...</div>
+
+            <div class="alarm-section">
+                <div class="alarm-inputs">
+                    <input type="number" id="alarm-h" placeholder="HH" min="0" max="23" class="neon-input">
+                    <span class="colon">:</span>
+                    <input type="number" id="alarm-m" placeholder="MM" min="0" max="59" class="neon-input">
+                    <span class="colon">:</span>
+                    <input type="number" id="alarm-s" placeholder="SS" min="0" max="59" class="neon-input">
+                    <select id="alarm-ampm" class="neon-input">
+                        <option value="AM">AM</option>
+                        <option value="PM">PM</option>
+                    </select>
+                    <button id="set-alarm" class="btn-neon btn-small">Set Alarm</button>
+                </div>
+                <ul class="alarms-list" id="alarms-list">
+                    <!-- Alarms go here -->
+                </ul>
+            </div>
+
+            <div class="alarm-popup" id="alarm-popup">Alarm Set Successfully!</div>
+
+            <div class="controls">
+                <button id="format-toggle" class="btn-neon">24H Mode</button>
+            </div>
+        </div>
+
+        <!-- STOPWATCH SECTION -->
+        <div id="section-stopwatch" class="mode-section" style="display: none;">
+            <div class="stopwatch-display">
+                <span id="sw-min">00</span>:<span id="sw-sec">00</span>.<span id="sw-ms" class="ms">00</span>
+            </div>
+            <div class="stopwatch-controls">
+                <button id="sw-start" class="btn-neon">Start</button>
+                <button id="sw-stop" class="btn-neon" disabled>Stop</button>
+                <button id="sw-reset" class="btn-neon" disabled>Reset</button>
+                <button id="sw-lap" class="btn-neon" disabled>Lap</button>
+            </div>
+            <div class="laps-container">
+                <ul id="laps-list"></ul>
+            </div>
+        </div>
+
+        <!-- WORLD CLOCK SECTION -->
+        <div id="section-world-clock" class="mode-section" style="display: none;">
+            <div class="world-clock-controls">
+                <select id="world-timezone-select" class="neon-input" style="width: auto;">
+                    <option value="America/New_York">New York (USA)</option>
+                    <option value="Europe/London">London (UK)</option>
+                    <option value="Asia/Tokyo">Tokyo (Japan)</option>
+                    <option value="Australia/Sydney">Sydney (Australia)</option>
+                    <option value="Europe/Paris">Paris (France)</option>
+                    <option value="Asia/Dubai">Dubai (UAE)</option>
+                    <option value="Asia/Singapore">Singapore</option>
+                </select>
+                <button id="add-world-clock" class="btn-neon btn-small">Add Clock</button>
+            </div>
+            <div class="world-clocks-container" id="world-clocks-container">
+                <!-- World Clocks go here -->
+            </div>
+        </div>
+
+        <div class="reflection"></div>
+    </div>
+    <script src="script.js"></script>
+</body>
+
+</html>
